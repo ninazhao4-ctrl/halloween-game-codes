@@ -55,3 +55,50 @@ if (countdownPanel) {
   updateCountdown();
   const countdownTimer = setInterval(updateCountdown, 1000);
 }
+
+/* Apply below-the-fold backgrounds only once they are near the viewport. */
+(function () {
+  var lazyBackgrounds = [
+    ['.home-guide-card.roster', "url('/assets/images/characters.webp')"],
+    ['.home-guide-card.michael', "url('/assets/images/michael-blue.webp')"],
+    ['.overview-image', "url('/assets/images/game-logo.webp')"],
+    ['.wiki-card.characters', "url('/assets/images/characters.webp')"],
+    ['.wiki-card.maps', "url('/assets/images/maps.webp')"],
+    ['.wiki-card.perks', "url('/assets/images/perks.webp')"],
+    ['.wiki-card.multiplayer', "url('/assets/images/multiplayer.webp')"],
+    ['.reward-card.regal', "url('/assets/images/michael-mask.webp')"],
+    ['.reward-card.phantom', "url('/assets/images/michael-blue.webp')"],
+    ['.reward-card.deluxe', "url('/assets/images/characters.webp')"],
+    ['.reward-card.physical', "url('/assets/images/game-poster.webp')"],
+    ['.featured-art.michael', "linear-gradient(90deg,transparent,#040a10),url('/assets/images/michael-mask.webp')"],
+    ['.featured-art.blue-michael', "linear-gradient(90deg,#040a10,transparent),url('/assets/images/michael-blue.webp')"],
+    ['.regal-art', "linear-gradient(0deg,rgba(4,8,12,.4),rgba(4,8,12,.1)),url('/assets/images/michael-mask.webp')"],
+    ['.deluxe-art', "linear-gradient(0deg,rgba(4,8,12,.38),rgba(4,8,12,.05)),url('/assets/images/characters.webp')"]
+  ];
+  var pending = [];
+  lazyBackgrounds.forEach(function (pair) {
+    document.querySelectorAll(pair[0]).forEach(function (el) {
+      el.setAttribute('data-lazy-bg', pair[1]);
+      pending.push(el);
+    });
+  });
+  if (!pending.length) return;
+  var apply = function (el) {
+    var value = el.getAttribute('data-lazy-bg');
+    if (!value) return;
+    el.style.backgroundImage = value;
+    el.removeAttribute('data-lazy-bg');
+  };
+  if (!('IntersectionObserver' in window)) {
+    pending.forEach(apply);
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      apply(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, {rootMargin: '300px 0px'});
+  pending.forEach(function (el) { observer.observe(el); });
+})();

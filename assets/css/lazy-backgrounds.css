@@ -1,0 +1,17 @@
+/* Below-the-fold backgrounds for browsers without JavaScript.
+   main.js applies the same images when each element nears the viewport. */
+.characters{background-image:url('../images/characters.webp')}
+.maps{background-image:url('../images/maps.webp')}
+.perks{background-image:url('../images/perks.webp')}
+.multiplayer{background-image:url('../images/multiplayer.webp')}
+.overview-image{background-image:url('../images/game-logo.webp')}
+.home-guide-card.roster{background-image:url('../images/characters.webp')}
+.home-guide-card.michael{background-image:url('../images/michael-blue.webp')}
+.reward-card.regal{background-image:url('../images/michael-mask.webp')}
+.reward-card.phantom{background-image:url('../images/michael-blue.webp')}
+.reward-card.deluxe{background-image:url('../images/characters.webp')}
+.reward-card.physical{background-image:url('../images/game-poster.webp')}
+.regal-art{background-image:linear-gradient(0deg,rgba(4,8,12,.4),rgba(4,8,12,.1)),url('../images/michael-mask.webp')}
+.deluxe-art{background-image:linear-gradient(0deg,rgba(4,8,12,.38),rgba(4,8,12,.05)),url('../images/characters.webp')}
+.featured-art.michael{background-image:linear-gradient(90deg,transparent,#040a10),url('../images/michael-mask.webp')}
+.featured-art.blue-michael{background-image:linear-gradient(90deg,#040a10,transparent),url('../images/michael-blue.webp')}
